@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enriquecimento de Perfil — Talent Marketplace</title>
+<style>
+  :root{
+    --red: #EA1D2C;
+    --red-dark: #B5121E;
+    --cream: #FBF6EF;
+    --ink: #2B2420;
+    --ink-soft: #6B6258;
+    --line: #E8DFD2;
+    --card: #FFFFFF;
+    --teal: #3E8E8A;
+    --teal-soft: #E9F3F2;
+    --amber: #E8A33D;
+    --amber-soft: #FBF0DD;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+  }
+  .util{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:56px 64px 80px;
+  }
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom:22px;
+    margin-bottom:40px;
+  }
+  .eyebrow{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  h1{
+    font-size:40px;
+    line-height:1.05;
+    margin:0;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .logo{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:800;
+    font-size:20px;
+    color:var(--red);
+    text-align:right;
+  }
+  .logo span{display:block; font-size:11px; color:var(--ink-soft); font-weight:400; margin-top:2px;}
+
+  .lede{
+    font-size:18px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:760px;
+    margin-bottom:48px;
+    font-style:italic;
+  }
+
+  .pillar{
+    margin-bottom:46px;
+  }
+  .pillar-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .pillar-num{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:13px;
+    font-weight:700;
+    color:var(--red);
+    border:1.5px solid var(--red);
+    border-radius:999px;
+    padding:3px 11px;
+    letter-spacing:0.05em;
+  }
+  .pillar-title{
+    font-size:24px;
+    font-weight:700;
+    margin:0;
+  }
+
+  /* Pillar 1: Contexto */
+  .context-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap:28px;
+  }
+  .ctx-block h4{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+  .ctx-block ul{
+    margin:0;
+    padding-left:18px;
+    font-size:15px;
+    line-height:1.65;
+  }
+  .ctx-block li{margin-bottom:6px;}
+  .barrier-box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--red);
+    border-radius:4px;
+    padding:16px 20px;
+    margin-top:14px;
+    font-size:14px;
+    line-height:1.6;
+  }
+  .barrier-box strong{
+    display:block;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--red-dark);
+    margin-bottom:6px;
+  }
+
+  /* Pillar 2: Desafio escolhido */
+  .concept-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:32px 34px;
+    margin-bottom:24px;
+  }
+  .concept-name{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--teal);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .concept-card p{
+    font-size:16px;
+    line-height:1.7;
+    margin:0 0 0;
+  }
+
+  .three-up{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:6px;
+  }
+  .pillar-card{
+    background:var(--teal-soft);
+    border-radius:8px;
+    padding:22px 20px;
+    position:relative;
+  }
+  .pillar-card.alt1{background:var(--amber-soft);}
+  .pillar-card.alt2{background:#FBE9E8;}
+  .pillar-card .tag{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+  .pillar-card.alt1 .tag{color:var(--amber);}
+  .pillar-card.alt2 .tag{color:var(--red);}
+  .pillar-card h5{
+    font-size:18px;
+    margin:8px 0 8px;
+  }
+  .pillar-card p{
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+    margin:0;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .flow-note{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-top:16px;
+    line-height:1.6;
+    border-top:1px dashed var(--line);
+    padding-top:16px;
+  }
+
+  .source-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:10px;
+    margin-top:18px;
+  }
+  .source-chip{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:12.5px;
+    text-align:center;
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:10px 8px;
+    color:var(--ink);
+  }
+
+  /* Pillar 3: Impacto */
+  .impact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .impact-item{
+    border-top:3px solid var(--red);
+    padding-top:14px;
+  }
+  .impact-item h5{
+    font-size:16px;
+    margin:0 0 6px;
+  }
+  .impact-item p{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.55;
+    margin:0;
+  }
+
+  footer{
+    margin-top:54px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:12px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media (max-width: 820px){
+    .page{padding:32px 22px 56px;}
+    h1{font-size:30px;}
+    .context-grid, .three-up, .impact-grid{grid-template-columns:1fr;}
+    .source-grid{grid-template-columns:repeat(2,1fr);}
+    header{flex-direction:column; align-items:flex-start; gap:14px;}
+    .logo{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <div class="eyebrow util">Hackathon Talent Marketplace · Grupo 2</div>
+      <h1>Enriquecimento de Perfil</h1>
+    </div>
+    <div class="logo">ifood<span>Talent Marketplace 2030</span></div>
+  </header>
+
+  <p class="lede">O talento é do iFood, não do time, não do líder. Mas hoje conhecemos esse talento por uma foto tirada uma vez por ano — desatualizada no dia seguinte que é tirada.</p>
+
+  <!-- PILLAR 1 -->
+  <section class="pillar">
+    <div class="pillar-head">
+      <span class="pillar-num">01</span>
+      <h2 class="pillar-title">Contexto do desafio</h2>
+    </div>
+    <div class="context-grid">
+      <div class="ctx-block">
+        <h4 class="util">Problema / Oportunidade</h4>
+        <ul>
+          <li>Falta análise e indicação proativa de candidatos internos para vagas, a partir de dados internos e externos.</li>
+          <li>Base de dados incompleta, dispersa e não centralizada.</li>
+          <li>Falta um mecanismo vivo, capaz de coletar informação de forma contínua — não pontual.</li>
+          <li>Muito do que define o potencial de um FoodLover só existe na visão do líder direto (Slack, reuniões, percepção informal) e nunca chega ao sistema.</li>
+        </ul>
+        <div class="barrier-box">
+          <strong class="util">Barreira · Centralização dos dados</strong>
+          Dados "fixos" (atualizados em momentos específicos do ciclo) e dados contínuos (input manual do FL, agendas/Slack, input do líder/BP, LinkedIn e plataformas externas) vivem hoje em sistemas separados, sem conexão entre si.
+        </div>
+        <div class="barrier-box">
+          <strong class="util">Barreira · Adesão e privacidade</strong>
+          Diferença de profundidade de dado por nível hierárquico, questões de privacidade na coleta, captação do que acontece "no presencial/off", e um momento de coleta que precisa se conectar à necessidade real de cada público — não um formulário genérico.
+        </div>
+      </div>
+      <div class="ctx-block">
+        <h4 class="util">Priorização de público (rascunho)</h4>
+        <table style="width:100%; border-collapse:collapse; font-family:'Helvetica Neue',Arial,sans-serif; font-size:13.5px;">
+          <thead>
+            <tr style="border-bottom:1px solid var(--line); text-align:left; color:var(--ink-soft);">
+              <th style="padding:8px 4px;">Grade</th>
+              <th style="padding:8px 4px;">Qtd.</th>
+              <th style="padding:8px 4px;">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--line);">
+              <td style="padding:8px 4px;">9</td>
+              <td style="padding:8px 4px;">2.161</td>
+              <td style="padding:8px 4px;">42,3%</td>
+            </tr>
+            <tr>
+              <td style="padding:8px 4px;">10 a 13</td>
+              <td style="padding:8px 4px;">3.969</td>
+              <td style="padding:8px 4px;">53,1%</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="flow-note">A priorização por grade ajuda a sequenciar onde a coleta contínua de dados começa — começando pelo público com maior volume e maior potencial de retorno de adesão.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLAR 2 -->
+  <section class="pillar">
+    <div class="pillar-head">
+      <span class="pillar-num">02</span>
+      <h2 class="pillar-title">Desafio escolhido</h2>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-name util">A conexão simples do dia a dia</div>
+      <p>Uma camada de IA que busca, nas ferramentas que o FoodLover já usa no seu dia a dia — LinkedIn, plataformas de treinamento, agendas, projetos — sinais reais sobre quem essa pessoa está se tornando. Em vez de pedir que o FoodLover preencha mais um formulário, a ferramenta conecta o que já existe e devolve validações simples, mensais, que retroalimentam o ecossistema de talentos continuamente.</p>
+    </div>
+
+    <div class="three-up">
+      <div class="pillar-card">
+        <div class="tag util">Pilar 1</div>
+        <h5>Desejo da pessoa</h5>
+        <p>O que o FoodLover quer para si — aspirações de carreira, áreas de interesse, tipo de trabalho que o energiza. Capturado por meio de validações simples e recorrentes, não de uma entrevista longa uma vez por ano.</p>
+      </div>
+      <div class="pillar-card alt1">
+        <div class="tag util">Pilar 2</div>
+        <h5>Experiências</h5>
+        <p>O que a pessoa já viveu e está vivendo — projetos, treinamentos concluídos, trajetória registrada em LinkedIn e plataformas internas. O histórico real, não a percepção de um gestor sobre esse histórico.</p>
+      </div>
+      <div class="pillar-card alt2">
+        <div class="tag util">Pilar 3</div>
+        <h5>Oportunidades do negócio</h5>
+        <p>O que o iFood precisa agora e à frente — vagas, projetos, necessidades de skill por área. O ponto de encontro entre o que a pessoa é e o que a empresa demanda.</p>
+      </div>
+    </div>
+
+    <div class="flow-note">
+      <strong class="util" style="color:var(--ink); font-weight:700;">Como funciona na prática —</strong>
+      a IA varre, de forma simples e não invasiva, as ferramentas onde o desenvolvimento já acontece. Mensalmente, propõe ao FoodLover uma validação rápida ("isso ainda reflete você?") em vez de uma coleta nova do zero. Cada validação retroalimenta o perfil — que deixa de ser uma foto estática e passa a ser um retrato vivo, sempre atualizado.
+    </div>
+
+    <div class="source-grid">
+      <div class="source-chip">LinkedIn</div>
+      <div class="source-chip">Plataformas de treinamento</div>
+      <div class="source-chip">Agendas / projetos</div>
+      <div class="source-chip">Validação mensal do FL</div>
+    </div>
+  </section>
+
+  <!-- PILLAR 3 -->
+  <section class="pillar" style="margin-bottom:0;">
+    <div class="pillar-head">
+      <span class="pillar-num">03</span>
+      <h2 class="pillar-title">Impacto esperado</h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-item">
+        <h5>Processo vivo</h5>
+        <p>Produto fluido e constante — o perfil deixa de ser um evento anual e passa a se atualizar sozinho.</p>
+      </div>
+      <div class="impact-item">
+        <h5>Mobilidade</h5>
+        <p>Mobilidade interna e externa orientada por dado real, não por quem está mais visível para a liderança.</p>
+      </div>
+      <div class="impact-item">
+        <h5>Sucessão</h5>
+        <p>Mapas de sucessão construídos com base em sinais contínuos, não na percepção pontual do gestor direto.</p>
+      </div>
+      <div class="impact-item">
+        <h5>Mapeamento de alocação</h5>
+        <p>Alocação de talento orientada por habilidades reais e atualizadas, não por cargo formal.</p>
+      </div>
+      <div class="impact-item">
+        <h5>Carreira</h5>
+        <p>Cada FoodLover enxerga, com mais clareza, caminhos de carreira coerentes com quem ele realmente é.</p>
+      </div>
+      <div class="impact-item">
+        <h5>PDI</h5>
+        <p>Planos de desenvolvimento individual nascem de dado contínuo, não de uma conversa anual isolada.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Grupo 2 · Case Enriquecimento de Perfil</span>
+    <span>Talent Marketplace do Futuro · iFood</span>
+  </footer>
+
+</div>
+</body>
+</html>
